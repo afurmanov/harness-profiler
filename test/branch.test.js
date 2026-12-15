@@ -61,6 +61,14 @@ test('a branch with no token data still gets its line, without numbers', () => {
   assert.match(renderBranchTree([session('cccc', 1)], 'feature', {}).split('\n').at(-1), /^ +branch total, feature: 1 session$/);
 });
 
+test('a branch whose model calls spent no tokens names no cached share', () => {
+  const zero = session('eeee', 1);
+  const transcript = path.join(tempRepo(), 'eeee.jsonl');
+  fs.writeFileSync(transcript, assistant('eeee-m1', { input_tokens: 0, cache_creation_input_tokens: 0, cache_read_input_tokens: 0, output_tokens: 0 }) + '\n');
+  zero.records.unshift({ session: 'eeee', event: 'SessionStart', at: '2026-11-20T11:00:09.000Z', transcript });
+  assert.match(renderBranchTree([zero], 'feature', {}).split('\n').at(-1), /^ +0 +0 +0 {2}branch total, feature: 1 session$/);
+});
+
 function inlined(page) {
   return { data: JSON.parse(page.match(/const D = (.*);\n/)[1]), sessionPage: JSON.parse(page.match(/const SESSION_PAGE = (.*);\n/)[1]) };
 }

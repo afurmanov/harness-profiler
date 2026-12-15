@@ -80,7 +80,7 @@ document.getElementById('subline').textContent = [
   plural(summary.sessions, 'session'),
   summary.sessions > 1 ? `${minute(summary.first)} to ${minute(summary.last)} UTC` : `${minute(summary.first)} UTC`,
 ].join(' · ');
-if (summary.totals) {
+if (summary.cachedShare !== undefined) {
   const share = document.getElementById('share');
   share.innerHTML = `<b>${Math.round(summary.cachedShare * 100)}%</b> of the tokens were read from the prompt cache. `
     + '<span>That is a share of tokens, not of money: a cached token costs a few percent of a new one.</span>';

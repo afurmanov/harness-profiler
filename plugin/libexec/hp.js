@@ -1026,7 +1026,7 @@ function renderBranchTree(sessions, branch, options) {
   const label = `branch total, ${branch}: ${plural(sessions.length, 'session')}`;
   return [
     ...sessions.map((s, i) => `# session ${s.id} (${sessionWords(summaries[i])})\n${renderTree(s.records, options)}\n`),
-    ...(totals ? sumLines(`${label}, ${percent(cachedShare)} of tokens cached`, totals) : [columns([]) + label]),
+    ...(totals ? sumLines(cachedShare === undefined ? label : `${label}, ${percent(cachedShare)} of tokens cached`, totals) : [columns([]) + label]),
   ].join('\n');
 }
 
